@@ -586,6 +586,19 @@ async function loadFundamental(code){
 
 
 /* ============ 搜索联想 ============ */
+// JSONP 助手：通过 <script> 加载，绕开 CORS（东财搜索接口无 CORS 头，fetch 会被浏览器拦截）
+function jsonp(url){
+  return new Promise((res,rej)=>{
+    const cb='__sugcb'+Date.now()+Math.floor(Math.random()*1e6);
+    const s=document.createElement('script');
+    const to=setTimeout(()=>{cleanup();rej(new Error('jsonp timeout'));},8000);
+    function cleanup(){clearTimeout(to);try{delete window[cb]}catch(e){window[cb]=undefined}if(s.parentNode)s.parentNode.removeChild(s);}
+    window[cb]=(data)=>{cleanup();res(data);};
+    s.onerror=()=>{cleanup();rej(new Error('jsonp error'));};
+    s.src=url+(url.includes('?')?'&':'?')+'cb='+cb;
+    document.head.appendChild(s);
+  });
+}
 let sugTimer=null;
 const HOT=[['600519','贵州茅台'],['300750','宁德时代'],['601318','中国平安'],['600036','招商银行'],['000858','五粮液'],['002594','比亚迪'],['601899','紫金矿业'],['600900','长江电力'],['688981','中芯国际'],['601012','隆基绿能']];
 function renderHot(){
@@ -597,7 +610,7 @@ function renderHot(){
 function doSuggest(q){
   if(!q){$('sug').style.display='none';return;}
   const url=`https://searchadapter.eastmoney.com/api/suggest/get?input=${encodeURIComponent(q)}&type=14&count=8&_=`;
-  fetch(url).then(r=>r.json()).then(j=>{
+  jsonp(url).then(j=>{
     const list=(j.QuotationCodeTable?.Data||[]).filter(x=>/^0|1|3|6|5|8/.test(x.Code));
     if(!list.length){$('sug').style.display='none';return;}
     $('sug').innerHTML=list.map(x=>`<div class="it" data-code="${x.Code}"><div><div class="nm">${x.Name}</div><div class="cd">${x.Code}</div></div><div class="mkt">${x.MktNum==='1'?'沪':'深'}·${x.SecurityType||''}</div></div>`).join('');
