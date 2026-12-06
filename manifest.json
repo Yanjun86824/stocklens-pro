@@ -1,0 +1,26 @@
+{
+  "name": "股镜 Pro · AI 智能看股助手",
+  "short_name": "股镜Pro",
+  "description": "AI 多周期技术面研判 · K线 · 技术指标 · 基本面一体的专业看股助手",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
