@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d14">
+  <title>铁幕对决 · IRON DUEL</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080d14'/%3E%3Cpath d='M5 24h5v-8h5V8h6v8h5v8h-5v-5h-6v5z' fill='%2363e6e2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="铁幕对决首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><strong>铁幕对决</strong><small>IRON DUEL / 像素机甲竞技场</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="system-status"><i></i> SYSTEM ONLINE</span>
+        <button id="soundBtn" class="icon-btn" type="button" aria-label="关闭音效" title="音效开关">♪</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-copy">
+        <div>
+          <p class="eyebrow">ARENA 07 · 废弃轨道工厂</p>
+          <h1>启动机甲，<span>裁决胜负。</span></h1>
+        </div>
+        <p class="hero-desc">移动、跃起、开火与格挡。击破对手装甲，成为最后的钢铁巨人。</p>
+      </section>
+
+      <section class="game-shell" aria-label="机甲对战游戏">
+        <div class="shell-bar">
+          <span><i class="live-dot"></i> LIVE COMBAT</span>
+          <span id="modeLabel">单人 / AI 对抗</span>
+          <span>60 FPS · LOCAL</span>
+        </div>
+        <div class="screen-wrap">
+          <canvas id="game" width="480" height="270" aria-label="像素机甲对战画面"></canvas>
+          <div class="scanlines" aria-hidden="true"></div>
+          <div id="countdown" class="countdown" aria-live="assertive"></div>
+
+          <div id="startScreen" class="overlay start-screen">
+            <div class="overlay-card">
+              <p class="mini-label">MECH COMBAT PROTOCOL</p>
+              <h2>选择作战模式</h2>
+              <p class="overlay-sub">90 秒内击破对手，或倒计时结束时保留更多装甲。</p>
+              <div class="mode-options" role="group" aria-label="游戏模式">
+                <button class="mode-btn selected" data-mode="cpu" type="button"><span>01</span><strong>单人对决</strong><small>挑战战术 AI</small></button>
+                <button class="mode-btn" data-mode="pvp" type="button"><span>02</span><strong>本地双人</strong><small>同屏好友对战</small></button>
+              </div>
+              <button id="startBtn" class="primary-btn" type="button">启动战斗机甲 <span>→</span></button>
+              <p class="hint">P1：A / D 移动 · W 跳跃 · F 开火 · G 格挡</p>
+            </div>
+          </div>
+
+          <div id="resultScreen" class="overlay result-screen" hidden>
+            <div class="overlay-card result-card">
+              <p class="mini-label">COMBAT COMPLETE</p>
+              <h2 id="resultTitle">苍蓝机甲胜利</h2>
+              <p id="resultText">对手装甲已归零。</p>
+              <div class="result-stats"><span>命中 <b id="statHits">0</b></span><span>发射 <b id="statShots">0</b></span><span>剩余装甲 <b id="statHp">0</b></span></div>
+              <div class="result-actions">
+                <button id="restartBtn" class="primary-btn" type="button">再次出击 <span>↻</span></button>
+                <button id="menuBtn" class="secondary-btn" type="button">更换模式</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="touchControls" class="touch-controls" aria-label="触屏操作">
+            <div class="touch-side">
+              <button data-control="left" aria-label="向左移动">←</button>
+              <button data-control="right" aria-label="向右移动">→</button>
+              <button data-control="jump" aria-label="跳跃">↑</button>
+            </div>
+            <div class="touch-side">
+              <button data-control="guard" class="guard-btn" aria-label="格挡">盾</button>
+              <button data-control="fire" class="fire-btn" aria-label="开火">火</button>
+            </div>
+          </div>
+        </div>
+        <div class="shell-footer">
+          <span id="announcement" aria-live="polite">等待机甲连接…</span>
+          <button id="pauseBtn" type="button">暂停 <kbd>P</kbd></button>
+        </div>
+      </section>
+
+      <section class="info-grid">
+        <article class="info-card controls-card">
+          <div class="card-heading"><span>01 / 操作协议</span><h2>驾驶你的机甲</h2></div>
+          <div class="player-controls">
+            <div class="control-player p1"><span class="player-tag">P1 · 苍蓝</span><div><kbd>A</kbd><kbd>D</kbd><em>移动</em></div><div><kbd>W</kbd><em>跳跃</em></div><div><kbd>F</kbd><em>脉冲炮</em></div><div><kbd>G</kbd><em>能量盾</em></div></div>
+            <div class="control-player p2"><span class="player-tag">P2 · 赤红</span><div><kbd>←</kbd><kbd>→</kbd><em>移动</em></div><div><kbd>↑</kbd><em>跳跃</em></div><div><kbd>K</kbd><em>脉冲炮</em></div><div><kbd>L</kbd><em>能量盾</em></div></div>
+          </div>
+          <p class="card-note">按住格挡可吸收正面伤害，但会消耗盾能；停止格挡后自动充能。</p>
+        </article>
+        <article class="info-card">
+          <div class="card-heading"><span>02 / 战斗规则</span><h2>装甲决定胜负</h2></div>
+          <ul class="rules"><li><b>100</b><span>初始装甲值</span></li><li><b>12</b><span>脉冲炮单发伤害</span></li><li><b>90s</b><span>回合时间上限</span></li></ul>
+          <p class="card-note">命中产生火花与短暂硬直。护盾减伤 80%，但无法抵挡背面攻击。</p>
+        </article>
+        <article class="info-card">
+          <div class="card-heading"><span>03 / 战术提示</span><h2>抓住反击窗口</h2></div>
+          <div class="tips"><p><span>+</span> 跳过弹道，近距离命中更安全。</p><p><span>+</span> 观察盾能，空虚时果断进攻。</p><p><span>+</span> AI 会追击、跳跃和主动格挡。</p></div>
+        </article>
+      </section>
+    </main>
+    <footer><span>IRON DUEL © 2026</span><span>纯代码绘制素材 · 无需下载任何资源</span></footer>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
